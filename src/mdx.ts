@@ -1,5 +1,5 @@
 import type { JSX } from "@solidjs/web";
-import { Dynamic } from "@solidjs/web";
+import { Dynamic, MathMLElements } from "@solidjs/web";
 import {
 	createComponent,
 	createContext,
@@ -375,7 +375,7 @@ const SVGElements = new Set([
 
 export const MDXContext = createContext(
 	Object.fromEntries(
-		[...HTMLElements, ...SVGElements.keys()].map((el) => [
+		[...HTMLElements, ...SVGElements.keys(), ...MathMLElements].map((el) => [
 			el,
 			(_props: any) => {
 				const props = merge(_props, {
