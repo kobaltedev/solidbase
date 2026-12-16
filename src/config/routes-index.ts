@@ -34,8 +34,9 @@ export function isNotFoundRoute(routesDir: string, filePath: string) {
 		.some((segment) => segment.startsWith("[...404]."));
 }
 
-export function stripOrderingSegment(segment: string) {
-	return segment.replace(/^\(\d+\)/, "");
+// Like the file router: drop "(group)" segments and "(1)" ordering prefixes.
+export function stripRouteGroups(segment: string) {
+	return segment.replace(/\([^)/]+\)/g, "");
 }
 
 export async function collectMarkdownFiles(dir: string): Promise<string[]> {
@@ -62,7 +63,8 @@ export function toRoutePath(routesDir: string, filePath: string) {
 	const routePath = relativePath
 		.replace(/\.(md|mdx)$/, "")
 		.split("/")
-		.map(stripOrderingSegment)
+		.map(stripRouteGroups)
+		.filter(Boolean)
 		.join("/");
 
 	if (routePath === "index") return "/";
