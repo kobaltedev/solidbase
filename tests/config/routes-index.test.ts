@@ -25,6 +25,23 @@ describe("getRoutesIndex", () => {
 		}
 	});
 
+	it("drops route group and ordering segments like the router does", async () => {
+		const root = await mkdtemp(join(tmpdir(), "solidbase-routes-groups-"));
+		const dir = join(root, "src/routes");
+		await mkdir(join(dir, "(marketing)/pricing"), { recursive: true });
+		await mkdir(join(dir, "(2)guide"), { recursive: true });
+		await writeFile(join(dir, "(marketing)/about.md"), "About");
+		await writeFile(join(dir, "(marketing)/pricing/index.md"), "Pricing");
+		await writeFile(join(dir, "(2)guide/(1)intro.md"), "Intro");
+
+		const routes = await getRoutesIndex(root);
+		expect(routes.map((route) => route.routePath).sort()).toEqual([
+			"/about",
+			"/guide/intro",
+			"/pricing",
+		]);
+	});
+
 	it("returns no routes when the routes directory is missing", async () => {
 		const root = await mkdtemp(join(tmpdir(), "solidbase-routes-missing-"));
 		expect(await getRoutesIndex(root)).toEqual([]);
