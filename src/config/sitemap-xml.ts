@@ -34,7 +34,7 @@ function chunkEntries(entries: SitemapEntry[], maxUrlsPerSitemap: number) {
 }
 
 export function serializeSitemap(entries: SitemapEntry[]) {
-	const hasAlternates = entries.some((entry) => entry.alternates.length > 1);
+	const hasAlternates = entries.some((entry) => entry.alternates.length > 0);
 	const namespace = hasAlternates
 		? `xmlns="${SITEMAP_NAMESPACE}" xmlns:xhtml="${XHTML_NAMESPACE}"`
 		: `xmlns="${SITEMAP_NAMESPACE}"`;

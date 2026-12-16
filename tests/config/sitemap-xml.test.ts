@@ -44,6 +44,23 @@ describe("serializeSitemap", () => {
 		);
 	});
 
+	it("declares the xhtml namespace when every page has a single alternate", () => {
+		const xml = serializeSitemap([
+			{
+				routePath: "/",
+				url: "https://example.com/",
+				alternates: [{ hreflang: "en-US", href: "https://example.com/" }],
+			},
+		]);
+
+		expect(xml).toContain(
+			'<xhtml:link rel="alternate" hreflang="en-US" href="https://example.com/" />',
+		);
+		expect(xml).toContain(
+			'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+		);
+	});
+
 	it("escapes XML entities and omits unsupported sitemap tags", () => {
 		const xml = serializeSitemap([
 			{
